@@ -9,7 +9,7 @@
 <link rel="icon" href="preflight-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!-- Preflight · Settings Guide · © 2026 Malcolm Syme · mcsyme11@gmail.com
-     Preflight and the Preflight patch are trademarks of Malcolm Syme. Written for Preflight 0.4.0. -->
+     Preflight and the Preflight patch are trademarks of Malcolm Syme. Written for Preflight 0.5.0. -->
 <link rel="stylesheet" href="site.css">
 <style>
 .summary{background:var(--card);border-top:1px solid var(--brass);border-radius:6px;padding:24px 28px;margin-bottom:12px}
@@ -66,7 +66,7 @@ strong{color:var(--ink);font-weight:normal}
   <a class="back" href="./"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to Preflight</a>
   <div class="page-head"><div class="eyebrow">Guide</div>
   <h1>Settings guide</h1>
-  <p class="meta">For Preflight 0.4.0 and later</p></div>
+  <p class="meta">For Preflight 0.5.0 and later</p></div>
 
   <div class="summary">
     <p>Open the settings from the tray: click Preflight’s patch by the clock, then <strong>Settings…</strong>. Every change is saved the moment you make it, so there is no Save button.</p>
@@ -111,29 +111,29 @@ strong{color:var(--ink);font-weight:normal}
       <div class="for">WEB AND STORE APPS</div>
       <h3>Chrome web apps and Store apps</h3>
       <ul>
-        <li>A Chrome web app: <strong>Add from the Start menu</strong>, then its shortcut in <strong>Chrome Apps</strong>. It counts as open only while its own window is open.</li>
-        <li>A Microsoft Store app: <strong>Add a Store app…</strong>, then pick it from the list.</li>
+        <li>A Chrome web app: <strong>Add an app from the Start menu</strong>, then its shortcut in <strong>Chrome Apps</strong>. It counts as open only while its own window is open.</li>
+        <li>A Microsoft Store app: <strong>Add an app from Store apps</strong>, then pick it from the list.</li>
       </ul>
     </section>
   </div>
 
   <h2 id="every-setting">Every setting</h2>
-  <p class="lead">Grouped by the tabs in the settings window.</p>
+  <p class="lead">Grouped by the pages in the settings window's menu on the left.</p>
 
   <section class="tab" aria-labelledby="t-apps">
     <h3 id="t-apps">Apps</h3>
     <div class="opt head"><div>SETTING</div><div>WHAT IT DOES</div><div>DEFAULT</div></div>
-    <div class="opt"><div class="name">The list</div><div class="what">Your apps in the order they open. Drag an app, or use <strong>Move up</strong> and <strong>Move down</strong>, to change the order. Each row shows what the app is set for and whether it is running right now.</div><div class="def">Empty</div></div>
-    <div class="opt"><div class="name">Add from the Start menu…</div><div class="what">Pick an app’s shortcut. Preflight keeps what the shortcut does, such as an updater it goes through, so the app starts as it always does.</div><div class="def">–</div></div>
-    <div class="opt"><div class="name">Add a Store app…</div><div class="what">Pick from the Microsoft Store apps installed for you. Apps already on your list are greyed out.</div><div class="def">–</div></div>
-    <div class="opt"><div class="name">Add a program file…</div><div class="what">Pick a program (.exe) directly. Before adding it, Preflight shows who signed it.</div><div class="def">–</div></div>
-    <div class="opt"><div class="name">Remove…</div><div class="what">Takes the app off the list, after asking. The app itself isn’t touched.</div><div class="def">–</div></div>
+    <div class="opt"><div class="name">The list</div><div class="what">Your apps in the order they open. Drag an app by its handle, or open it and use <strong>Move up</strong> and <strong>Move down</strong>, to change the order. Each row shows what the app is set for and whether it is running right now.</div><div class="def">Empty</div></div>
+    <div class="opt"><div class="name">Add an app from the Start menu</div><div class="what">Pick an app’s shortcut. Preflight keeps what the shortcut does, such as an updater it goes through, so the app starts as it always does.</div><div class="def">–</div></div>
+    <div class="opt"><div class="name">Add an app from Store apps</div><div class="what">Pick from the Microsoft Store apps installed for you. Apps already on your list are greyed out.</div><div class="def">–</div></div>
+    <div class="opt"><div class="name">Add an app from a program file</div><div class="what">Pick a program (.exe) directly. Before adding it, Preflight shows who signed it.</div><div class="def">–</div></div>
+    <div class="opt"><div class="name">Remove</div><div class="what">Takes the app off the list, after asking. The app itself isn’t touched.</div><div class="def">–</div></div>
     <div class="opt"><div class="name">Switched on</div><div class="what">Off keeps the app on the list without opening it.</div><div class="def">On</div></div>
     <div class="opt"><div class="name">At sign-in</div><div class="what">Opens it after you sign in, including after a restart or a shut-down.</div><div class="def">On</div></div>
     <div class="opt"><div class="name">On wake</div><div class="what">Opens it at the unlock that follows waking from sleep.</div><div class="def">On</div></div>
     <div class="opt"><div class="name">Start minimized</div><div class="what">Asks the app to open minimized. Most apps do; a few always show their window.</div><div class="def">On</div></div>
     <div class="opt"><div class="name">Wait before it</div><div class="what">Seconds to wait before opening this app, from 0 to 120. Useful when an app needs another one to be ready first.</div><div class="def">0 s</div></div>
-    <div class="opt"><div class="name">Confirm its publisher…</div><div class="what">Shown when an app’s program is now signed by someone else, or its publisher was never recorded. Preflight won’t open it until you confirm.</div><div class="def">–</div></div>
+    <div class="opt"><div class="name">Confirm its publisher</div><div class="what">Shown when an app’s program is now signed by someone else, or its publisher was never recorded. Preflight won’t open it until you confirm.</div><div class="def">–</div></div>
   </section>
 
   <section class="tab" aria-labelledby="t-when">
@@ -165,22 +165,22 @@ strong{color:var(--ink);font-weight:normal}
   <div class="state"><div class="tag green">running</div><div class="what">It is open, so it won’t be opened again. Preflight also counts it as open when it runs through its updater, as a Store app, or, for a Chrome web app, while its own window is open.</div></div>
   <div class="state"><div class="tag grey">not running</div><div class="what">It would open at the next sign-in or wake it is set for, or with Run now.</div></div>
   <div class="state"><div class="tag amber">publisher changed</div><div class="what">The program is now signed by someone else than when you added it. It won’t open until you confirm it with <strong>Confirm its publisher…</strong>. Ordinary updates from the same publisher don’t do this.</div></div>
-  <div class="state"><div class="tag amber">can’t start</div><div class="what">Something stops it, and the Run now tab says what: the program is gone, it is in Downloads, a temporary folder or a network drive, it asks for administrator rights, its signature doesn’t check out, or its publisher isn’t recorded yet.</div></div>
+  <div class="state"><div class="tag amber">can’t start</div><div class="what">Something stops it, and the Run now page says what: the program is gone, it is in Downloads, a temporary folder or a network drive, it asks for administrator rights, its signature doesn’t check out, or its publisher isn’t recorded yet.</div></div>
   <div class="state"><div class="tag grey">switched off</div><div class="what">You switched it off; it stays on the list.</div></div>
 
   <h2 id="tray">The tray menu</h2>
-  <p class="lead">Click Preflight’s patch by the clock. If you don’t see it, it may be under the arrow that shows hidden icons.</p>
+  <p class="lead">Click Preflight’s patch by the clock. If you don’t see it, it may be under the arrow that shows hidden icons. Opening Preflight.exe again while it runs opens its settings window too.</p>
   <div class="opt head"><div>ITEM</div><div>WHAT IT DOES</div><div></div></div>
-  <div class="opt"><div class="name">Run now…</div><div class="what">The plan, then Launch, as on the Run now tab.</div><div class="def"></div></div>
+  <div class="opt"><div class="name">Run now…</div><div class="what">The plan, then Launch, as on the Run now page.</div><div class="def"></div></div>
   <div class="opt"><div class="name">Pause Preflight</div><div class="what">Pauses or resumes Preflight. A brass diamond means paused.</div><div class="def"></div></div>
-  <div class="opt"><div class="name">Start at sign-in</div><div class="what">The same switch as on the When tab.</div><div class="def"></div></div>
+  <div class="opt"><div class="name">Start at sign-in</div><div class="what">The same switch as on the When page.</div><div class="def"></div></div>
   <div class="opt"><div class="name">Settings…</div><div class="what">Opens the settings window.</div><div class="def"></div></div>
   <div class="opt"><div class="name">Show the log</div><div class="what">Every sign-in, wake, check and launch, newest at the bottom.</div><div class="def"></div></div>
   <div class="opt"><div class="name">Quit Preflight</div><div class="what">Closes Preflight. Nothing opens until you start it again.</div><div class="def"></div></div>
 
   <h2 id="keys">Keyboard</h2>
   <p class="lead">The settings window works without a mouse.</p>
-  <div class="opt"><div class="name"><kbd>Ctrl</kbd> + <kbd>Tab</kbd></div><div class="what">The next tab (add <kbd>Shift</kbd> for the one before).</div><div class="def"></div></div>
+  <div class="opt"><div class="name"><kbd>Ctrl</kbd> + <kbd>Tab</kbd></div><div class="what">The next page (add <kbd>Shift</kbd> for the one before).</div><div class="def"></div></div>
   <div class="opt"><div class="name"><kbd>Ctrl</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd></div><div class="what">Moves the selected app up or down the list.</div><div class="def"></div></div>
   <div class="opt"><div class="name"><kbd>Delete</kbd></div><div class="what">Removes the selected app, after asking.</div><div class="def"></div></div>
   <div class="opt"><div class="name"><kbd>Esc</kbd></div><div class="what">Closes the window.</div><div class="def"></div></div>

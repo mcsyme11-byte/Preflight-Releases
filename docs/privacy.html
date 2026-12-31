@@ -52,11 +52,13 @@ code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.88em;color:var(--
     <li><b>Settings</b>, in <code>%LOCALAPPDATA%\Preflight</code>: the apps you added (their names, program files or Store app IDs, any arguments from their shortcuts, and who signed each program), their order and options, and Preflight's own switches. A backup copy is kept beside it.</li>
     <li><b>A log</b>, in the same folder: the date and time of each sign-in, wake and unlock Preflight noticed, what it decided and why, and each program it opened. It is limited in size: at 256 KB it starts a new file, and only the three files before it are kept, so the log never takes more than about 1 MB.</li>
     <li><b>Start at sign-in</b>, if you switch it on: one value named "Preflight" in the current user's Run key in the Windows registry, holding the location of Preflight.exe. Switching it off removes the value.</li>
+    <li><b>The settings window's working files</b>, in <code>%LOCALAPPDATA%\Preflight\WebView2</code>: the window is drawn by Microsoft Edge WebView2, which keeps its own small cache there. It holds nothing about you beyond what the window shows.</li>
   </ul>
   <p>To see what Preflight looks at when it decides whether an app is already open, it reads the list of running programs, their file locations and the app IDs of open windows. This is read on your computer, used at that moment and not stored, apart from the lines written to the log.</p>
 
   <h2>2. Network connections</h2>
   <p>None. Preflight does not connect to the internet, does not check for updates and does not report errors anywhere.</p>
+  <p>The settings window is drawn by Microsoft Edge WebView2, which comes with Windows. Preflight's page in it loads nothing from the internet: any request it could make is refused, and WebView2's own background connections are switched off while the window is open. Windows keeps WebView2 itself up to date, as it does for every app that uses it.</p>
 
   <h2>3. Removing your information</h2>
   <p>Switch off Start at sign-in, quit Preflight, then delete Preflight.exe and the folder <code>%LOCALAPPDATA%\Preflight</code>. Nothing else is left on the computer.</p>

@@ -98,7 +98,14 @@ button.btn{font:inherit;font-size:15px;letter-spacing:.12em;text-transform:upper
     <summary>Nothing opened after waking the PC</summary>
     <div class="a">
       <p>Preflight waits for you to unlock the PC after a wake, then opens the apps that are set for <strong>On wake</strong>. A wake within the cool-down of the last run (60 seconds unless you changed it) runs only once.</p>
-      <p>A plain lock and unlock, with no sleep in between, opens nothing unless you switch on <strong>After a plain lock and unlock too</strong> on the When tab.</p>
+      <p>A plain lock and unlock, with no sleep in between, opens nothing unless you switch on <strong>After a plain lock and unlock too</strong> on the When page.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Double-clicking Preflight doesn’t seem to do anything</summary>
+    <div class="a">
+      <p>Preflight is already running: it has no window of its own, only its patch by the clock, which may be under the arrow that shows hidden icons. Since version 0.5.0, opening Preflight.exe again brings up its settings window instead.</p>
     </div>
   </details>
 
@@ -117,14 +124,14 @@ button.btn{font:inherit;font-size:15px;letter-spacing:.12em;text-transform:upper
     <summary>An app says “publisher changed”</summary>
     <div class="a">
       <p>The app’s program is now signed by someone else than when you added it. That can be harmless, after a company renames itself, or a sign that the file was replaced. Preflight won’t open it until you check.</p>
-      <p>In Settings, select the app and choose <strong>Confirm its publisher…</strong>. It shows who signed it before and who signs it now. Confirm only if you expected the change.</p>
+      <p>In Settings, open the app and choose <strong>Confirm its publisher</strong>. It shows who signed it before and who signs it now. Confirm only if you expected the change.</p>
     </div>
   </details>
 
   <details>
     <summary>An app says “can’t start”</summary>
     <div class="a">
-      <p>The <strong>Run now</strong> tab says why. The usual reasons:</p>
+      <p>The <strong>Run now</strong> page says why. The usual reasons:</p>
       <ol>
         <li>The program was uninstalled or moved: remove it from the list and add it again.</li>
         <li>It is in Downloads, a temporary folder or on a network drive: install it properly, then add it again.</li>
