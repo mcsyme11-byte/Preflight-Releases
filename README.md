@@ -9,7 +9,7 @@ A free Windows launcher that opens the apps you choose after you sign in or wake
 
 ## Status
 
-**Version 0.4.0**, the first public release. Download `Preflight.exe` from the [Releases](../../releases/latest) page. The website is [mcsyme11-byte.github.io/Preflight-Releases](https://mcsyme11-byte.github.io/Preflight-Releases/), with the [Settings guide](https://mcsyme11-byte.github.io/Preflight-Releases/guide.html) and [Get help](https://mcsyme11-byte.github.io/Preflight-Releases/help.html). Its files are in `docs/`.
+**Version 0.4.0**, the first public release. Download [Preflight.exe](https://mcsyme11-byte.github.io/Preflight-Releases/Preflight.exe) from the website; each version has a page under [Releases](../../releases). The website is [mcsyme11-byte.github.io/Preflight-Releases](https://mcsyme11-byte.github.io/Preflight-Releases/), with the [Settings guide](https://mcsyme11-byte.github.io/Preflight-Releases/guide.html) and [Get help](https://mcsyme11-byte.github.io/Preflight-Releases/help.html). Its files are in `docs/`.
 
 ## What it does
 
