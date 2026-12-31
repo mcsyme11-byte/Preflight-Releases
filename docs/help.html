@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Help · Preflight</title>
+<meta name="description" content="Answers to common Preflight questions, and a short problem report that becomes an email.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="preflight-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Preflight · Get help · © 2026 Malcolm Syme · mcsyme11@gmail.com
+     Preflight and the Preflight patch are trademarks of Malcolm Syme.
+     The report runs entirely in the browser: no server, no tracking, nothing stored. It goes only where the person emails it. -->
+<link rel="stylesheet" href="site.css">
+<style>
+h2{font-weight:normal;font-size:28px;margin:56px 0 14px;padding-top:24px;border-top:1px solid var(--stroke)}
+p,li{font-size:17px;line-height:1.7;color:var(--text2)}
+strong{color:var(--ink);font-weight:normal}
+#questions{border-top:0;padding-top:0;margin-top:40px}
+details{border-bottom:1px solid var(--stroke)}
+details:first-of-type{border-top:1px solid var(--stroke)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:12px 0;font-size:19px;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:30px;height:30px;border:1px solid var(--stroke2);border-radius:15px;display:flex;align-items:center;justify-content:center;color:var(--brass);font-size:18px}
+details[open] summary::after{content:"–"}
+summary:hover{color:var(--brassHi)}
+summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+details .a{padding:0 0 18px}
+details .a p{margin:0 0 10px}
+details .a ol{margin:0 0 10px;padding-left:22px}
+.q{border:0;margin:0 0 18px;padding:24px 26px;background:var(--card);border-top:1px solid var(--brass);border-radius:6px;min-width:0}
+.q legend{float:left;width:100%;padding:0;margin:0 0 10px;font-size:21px;color:var(--ink)}
+.q legend span.n{color:var(--brass);margin-right:12px}
+.q .hint{clear:both;margin:0 0 14px;font-size:15px;line-height:1.55;font-style:italic;color:var(--muted)}
+.choices{clear:both;display:flex;flex-wrap:wrap;gap:10px}
+.choice{position:relative;display:flex}
+.choice input{position:absolute;opacity:0;width:1px;height:1px}
+.choice span{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 18px;border:1px solid var(--stroke2);border-radius:3px;font-size:17px;color:var(--text2);cursor:pointer;line-height:1.3}
+.choice span::before{content:"";flex:none;width:16px;height:16px;border:1.5px solid #6B7688;border-radius:3px}
+.choice input[type=radio] + span::before{border-radius:50%}
+.choice input:checked + span{border-color:var(--brass);color:var(--ink);background:#202B3E}
+.choice input:checked + span::before{background:var(--brass);border-color:var(--brass);box-shadow:inset 0 0 0 3px #202B3E}
+.choice input:focus-visible + span{outline:2px solid var(--ink);outline-offset:3px}
+.choice span:hover{border-color:var(--brassHi);color:var(--ink)}
+input[type=text],textarea{clear:both;display:block;width:100%;box-sizing:border-box;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1px solid var(--stroke2);border-radius:3px;padding:12px 14px;min-height:48px}
+textarea{min-height:96px;resize:vertical;line-height:1.5}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--brass);outline-offset:1px;border-color:var(--brass)}
+.pair{clear:both;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
+.pair label{display:flex;flex-direction:column;gap:8px;font-size:16px;color:var(--text2)}
+.result{margin-top:36px;padding:28px;background:var(--bg2);border:1px solid var(--brass);border-radius:6px}
+.result h2{margin:0 0 6px;padding:0;border:0;font-size:26px}
+.result .hint{margin:0 0 16px;font-size:15px;font-style:italic;color:var(--muted)}
+#text{margin:0 0 20px;padding:18px 20px;background:var(--card);border-radius:4px;font-size:18px;line-height:1.65;color:var(--ink);white-space:pre-wrap}
+.buttons{display:flex;flex-wrap:wrap;gap:12px}
+button.btn{font:inherit;font-size:15px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+#copied{align-self:center;font-size:15px;font-style:italic;color:var(--muted)}
+.attach{margin-top:24px}
+.attach h3{font-weight:normal;font-size:20px;margin:0 0 6px}
+.attach p{margin:0 0 8px;font-size:16px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-head">
+  <div class="site-in">
+    <a class="brand" href="./"><img src="preflight-mark.svg" width="26" height="26" alt=""><span>Preflight</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="wide-only" href="./#how">How it works</a>
+      <a class="wide-only" href="./#install">Installing</a>
+      <a href="guide.html">Settings guide</a>
+      <a href="help.html" aria-current="page">Get help</a>
+      <a class="nav-cta" href="./#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page" id="main">
+  <a class="back" href="./"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to Preflight</a>
+  <div class="page-head"><div class="eyebrow">Help</div>
+  <h1>Get help</h1>
+  <p class="meta">Most questions are answered here. If not, the report at the bottom turns a few answers into a short email.</p></div>
+
+  <h2 id="questions">Common questions</h2>
+
+  <details>
+    <summary>Nothing opened after I signed in</summary>
+    <div class="a">
+      <p>Check these in order:</p>
+      <ol>
+        <li><strong>Is Preflight paused?</strong> Open the tray menu. If <strong>Pause Preflight</strong> has a brass diamond, it’s paused: pressing <strong>Pause Preflight</strong> on a notice pauses it until you switch it off. Click it to resume.</li>
+        <li><strong>Did Preflight start?</strong> If its patch isn’t in the tray, tick <strong>Start at sign-in</strong> in the tray menu. If the menu says <strong>switched off in Windows</strong>, open Task Manager › Startup apps (or Settings › Apps › Startup) and switch Preflight on there.</li>
+        <li><strong>Were the apps already open?</strong> Run now shows each app and why it would or wouldn’t open.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details>
+    <summary>Nothing opened after waking the PC</summary>
+    <div class="a">
+      <p>Preflight waits for you to unlock the PC after a wake, then opens the apps that are set for <strong>On wake</strong>. A wake within the cool-down of the last run (60 seconds unless you changed it) runs only once.</p>
+      <p>A plain lock and unlock, with no sleep in between, opens nothing unless you switch on <strong>After a plain lock and unlock too</strong> on the When tab.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>An app opened a second time</summary>
+    <div class="a">
+      <p>Preflight looks for each app before opening it, including apps that start through an updater, Store apps and Chrome web apps. If an app was still opened twice, it runs under a name Preflight didn’t expect.</p>
+      <ol>
+        <li>Remove the app, then add it again from the <strong>Start menu</strong> rather than from its program file: the shortcut tells Preflight how the app really starts.</li>
+        <li>If it happens again, please send a report below: it helps Preflight recognize that app for everyone.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details>
+    <summary>An app says “publisher changed”</summary>
+    <div class="a">
+      <p>The app’s program is now signed by someone else than when you added it. That can be harmless, after a company renames itself, or a sign that the file was replaced. Preflight won’t open it until you check.</p>
+      <p>In Settings, select the app and choose <strong>Confirm its publisher…</strong>. It shows who signed it before and who signs it now. Confirm only if you expected the change.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>An app says “can’t start”</summary>
+    <div class="a">
+      <p>The <strong>Run now</strong> tab says why. The usual reasons:</p>
+      <ol>
+        <li>The program was uninstalled or moved: remove it from the list and add it again.</li>
+        <li>It is in Downloads, a temporary folder or on a network drive: install it properly, then add it again.</li>
+        <li>It asks for administrator rights: Preflight never starts such programs, so start that one yourself.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details>
+    <summary>Windows says it protected my PC</summary>
+    <div class="a">
+      <p>Select <strong>More info</strong>, then <strong>Run anyway</strong>. This appears because Preflight is new and not yet code-signed, not because anything is wrong. It appears once.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Where are the settings and the log?</summary>
+    <div class="a">
+      <p>Both are in <kbd>%LOCALAPPDATA%\Preflight</kbd>: <strong>settings.ini</strong> and <strong>preflight.log</strong>. The log is also shown by <strong>Show the log</strong> in the tray menu. Editing the settings file by hand counts as damage, so Preflight then opens nothing: change settings in the settings window instead.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>How do I remove Preflight completely?</summary>
+    <div class="a">
+      <ol>
+        <li>Untick <strong>Start at sign-in</strong> in the tray menu, then choose <strong>Quit Preflight</strong>.</li>
+        <li>Delete <strong>Preflight.exe</strong>, and the folder <kbd>%LOCALAPPDATA%\Preflight</kbd>.</li>
+      </ol>
+      <p>Nothing else is left on the PC.</p>
+    </div>
+  </details>
+
+  <h2 id="report">Report a problem</h2>
+  <p>Answer what you can; every question is optional. Your answers become one short paragraph to email, with the log attached. Nothing is sent anywhere until you send the email yourself.</p>
+
+  <form id="form" onsubmit="return false">
+    <fieldset class="q">
+      <legend><span class="n">1</span>Your Preflight</legend>
+      <p class="hint">Settings › About shows the version.</p>
+      <div class="pair">
+        <label>Preflight version<input type="text" id="version" placeholder="For example, 0.4.0" autocomplete="off"></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="q">
+      <legend><span class="n">2</span>What went wrong?</legend>
+      <p class="hint">Choose all that apply.</p>
+      <div class="choices">
+        <label class="choice"><input type="checkbox" name="what" value="nothing opened after signing in"><span>Nothing opened at sign-in</span></label>
+        <label class="choice"><input type="checkbox" name="what" value="nothing opened after waking the PC"><span>Nothing opened on wake</span></label>
+        <label class="choice"><input type="checkbox" name="what" value="an app opened a second time"><span>An app opened twice</span></label>
+        <label class="choice"><input type="checkbox" name="what" value="an app didn't open"><span>An app didn’t open</span></label>
+        <label class="choice"><input type="checkbox" name="what" value="an app opened in a full window instead of minimized"><span>Not minimized</span></label>
+        <label class="choice"><input type="checkbox" name="what" value="Preflight stopped or closed"><span>Preflight stopped or closed</span></label>
+        <label class="choice"><input type="checkbox" name="what" value="the settings window did something unexpected"><span>The settings window</span></label>
+        <label class="choice"><input type="checkbox" name="what" value="something else (see below)"><span>Something else</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="q">
+      <legend><span class="n">3</span>How often?</legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="often" value="once"><span>Once</span></label>
+        <label class="choice"><input type="radio" name="often" value="sometimes"><span>Sometimes</span></label>
+        <label class="choice"><input type="radio" name="often" value="every time"><span>Every time</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="q">
+      <legend><span class="n">4</span>Which app, and how was it added?</legend>
+      <div class="pair">
+        <label>The app<input type="text" id="app" placeholder="For example, the name shown in Preflight’s list" autocomplete="off"></label>
+      </div>
+      <div class="choices" style="margin-top:14px">
+        <label class="choice"><input type="radio" name="how" value="added from the Start menu"><span>From the Start menu</span></label>
+        <label class="choice"><input type="radio" name="how" value="added as a program file"><span>As a program file</span></label>
+        <label class="choice"><input type="radio" name="how" value="added as a Store app"><span>As a Store app</span></label>
+        <label class="choice"><input type="radio" name="how" value="added in a way I'm not sure about"><span>Not sure</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="q">
+      <legend><span class="n">5</span>Anything else</legend>
+      <p class="hint">In your own words: what you were doing, what you expected, and what happened instead.</p>
+      <textarea id="more" aria-label="Anything else"></textarea>
+    </fieldset>
+  </form>
+
+  <section class="result" aria-labelledby="result-title">
+    <h2 id="result-title">Your report</h2>
+    <p class="hint">This updates as you answer.</p>
+    <div id="text" aria-live="polite"></div>
+    <div class="buttons">
+      <a class="btn primary" id="email" href="mailto:mcsyme11@gmail.com">Open in email</a>
+      <button class="btn ghost" id="copy" type="button">Copy</button>
+      <span id="copied" aria-live="polite"></span>
+    </div>
+    <div class="attach">
+      <h3>Then attach the log</h3>
+      <p>The log lists times, what Preflight noticed (sign-ins, wakes, unlocks), each app’s name and program file, and what it decided. It helps find the cause quickly.</p>
+      <p>It is <kbd>preflight.log</kbd> in <kbd>%LOCALAPPDATA%\Preflight</kbd>: paste that into File Explorer’s address bar to open the folder. The email goes to <a href="mailto:mcsyme11@gmail.com">mcsyme11@gmail.com</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="site-in">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="./"><img src="preflight-mark.svg" width="26" height="26" alt=""><span>Preflight</span></a>
+        <span>Opens your chosen apps after sign-in or wake, and skips any already open.</span>
+      </div>
+      <nav class="foot-col" aria-label="Preflight">
+        <div class="eyebrow">Preflight</div>
+        <a href="./#download">Download</a>
+        <a href="./#install">Installing</a>
+        <a href="https://github.com/mcsyme11-byte/Preflight-Releases/releases">All versions</a>
+      </nav>
+      <nav class="foot-col" aria-label="Help">
+        <div class="eyebrow">Help</div>
+        <a href="guide.html">Settings guide</a>
+        <a href="help.html">Get help</a>
+        <a href="help.html#report">Report a problem</a>
+      </nav>
+      <nav class="foot-col" aria-label="Legal">
+        <div class="eyebrow">Legal</div>
+        <a href="terms.html">Terms of Use</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="legal.html">All legal</a>
+      </nav>
+    </div>
+    <div class="foot-credit">
+      <span>Preflight · © 2026 Malcolm Syme · <a href="mailto:mcsyme11@gmail.com">mcsyme11@gmail.com</a></span>
+      <span>Preflight and the Preflight patch are trademarks of Malcolm Syme.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('form');
+  var v = new URLSearchParams(location.search).get('v');
+  if (v && /^[0-9][0-9.]{0,15}$/.test(v)) document.getElementById('version').value = v;
+
+  function val(id) { return document.getElementById(id).value.trim(); }
+  function picked(name) { var e = form.querySelector('input[name=' + name + ']:checked'); return e ? e.value : ''; }
+  function list(items) {
+    if (items.length < 2) return items.join('');
+    return items.slice(0, -1).join(', ') + ' and ' + items[items.length - 1];
+  }
+  function sentence(s) { s = s.trim(); if (!s) return ''; s = s.charAt(0).toUpperCase() + s.slice(1); return /[.!?]$/.test(s) ? s : s + '.'; }
+
+  function report() {
+    var parts = [];
+    var version = val('version');
+    var lead = version ? 'With Preflight ' + version : '';
+    var what = Array.prototype.map.call(form.querySelectorAll('input[name=what]:checked'), function (e) { return e.value; });
+    if (what.length) parts.push(sentence((lead ? lead + ', ' : '') + list(what)));
+    else if (lead) parts.push(sentence(lead + '.'));
+    var often = picked('often');
+    if (often) parts.push(sentence('This happened ' + often));
+    var app = val('app'), how = picked('how');
+    if (app || how) parts.push(sentence((app ? 'The app is ' + app : 'The app was') + (how ? (app ? ', ' : ' ') + how : '')));
+    var more = val('more');
+    if (more) parts.push(sentence(more));
+    return parts.join(' ');
+  }
+
+  var text = document.getElementById('text');
+  var email = document.getElementById('email');
+  function update() {
+    var r = report();
+    text.textContent = r || 'Answer a question above and your report appears here.';
+    var what = form.querySelector('input[name=what]:checked');
+    var subject = 'Preflight problem report' + (what ? ': ' + what.value.split(' (')[0] : '');
+    var body = (r || '(Describe the problem here.)') + '\n\n(Log attached: preflight.log)';
+    email.href = 'mailto:mcsyme11@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+  update();
+
+  document.getElementById('copy').addEventListener('click', function () {
+    var done = document.getElementById('copied');
+    var r = report();
+    function ok() { done.textContent = 'Copied. Paste it into an email to mcsyme11@gmail.com.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(r).then(ok, function () { done.textContent = 'Couldn’t copy: select the report and copy it.'; });
+    else done.textContent = 'Select the report and copy it.';
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preflight · Your apps, ready when you sit down</title>
+<meta name="description" content="Preflight is a free Windows app that opens the apps you choose after you sign in or wake your PC from sleep, and skips any that are already open.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="preflight-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Preflight download page · © 2026 Malcolm Syme · mcsyme11@gmail.com
+     Preflight and the Preflight patch are trademarks of Malcolm Syme. -->
+<link rel="stylesheet" href="site.css">
+<style>
+/* Download page, in the layout of the Hot Mic site */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--stroke);background:radial-gradient(800px 420px at 85% 10%,rgba(192,160,98,.13),transparent 70%),radial-gradient(700px 500px at 0% 100%,rgba(143,185,150,.07),transparent 70%)}
+.hero-in{max-width:var(--wide);margin:0 auto;padding:88px 28px 84px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.hero-text{display:flex;flex-direction:column;gap:22px}
+.hero h1{font-size:62px;line-height:1.05;letter-spacing:-.005em}
+.dl{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
+.dl .btn{text-align:left;min-width:330px}
+.ver{font-size:15px;color:var(--muted)}
+
+/* The demo: the sign-in notice over a short checklist of apps, as Preflight shows and does it */
+.demo{position:relative;display:flex;flex-direction:column;gap:18px;padding:12px 0 0 28px}
+.demo-patch{position:absolute;top:-62px;right:-30px;width:104px;height:104px;filter:drop-shadow(0 16px 30px rgba(0,0,0,.5));z-index:2}
+.check{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--stroke2);border-top:2px solid var(--brassDim);border-radius:10px;padding:22px 24px 14px;box-shadow:0 30px 60px -28px rgba(0,0,0,.8)}
+.check .eyebrow{margin-bottom:10px}
+.check ul{list-style:none;margin:0;padding:0}
+.check li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--stroke)}
+.check li:first-child{border-top:0}
+.check .app{font-size:17px}
+.check .st{font-size:14px;color:var(--muted)}
+.check .st.go{color:var(--brassHi)}
+.tick{width:18px;height:18px;border-radius:4px;border:1.5px solid var(--sage);display:flex;align-items:center;justify-content:center}
+.tick.open{background:rgba(143,185,150,.16)}
+.tick svg{color:var(--sage)}
+.notice{align-self:flex-end;width:350px;max-width:100%;background:#141B26;border:1px solid #3A465C;border-top:2px solid var(--brass);border-radius:6px;padding:14px 18px 16px;box-shadow:0 20px 40px -20px rgba(0,0,0,.85);margin-right:-10px}
+.notice .eyebrow{font-size:11px;letter-spacing:.24em}
+.notice b{display:block;font-weight:normal;font-size:20px;margin:6px 0 2px}
+.notice small{display:block;font-size:13px;font-style:italic;color:var(--muted);margin-bottom:12px}
+.notice .row{display:flex;gap:8px}
+.notice .row span{border:1px solid var(--brass);border-radius:3px;padding:5px 14px;font-size:13.5px}
+
+.promise{background:var(--bg2);border-bottom:1px solid var(--stroke)}
+.promise-in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 28px;padding-top:24px;padding-bottom:24px}
+.promise-in div{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--text2)}
+.promise-in svg{color:var(--brass);flex:none}
+
+.block{padding:96px 0 0}
+.block.tight{padding-top:40px}
+.sec-head{display:flex;flex-direction:column;gap:12px;margin-bottom:36px;max-width:780px}
+.sec-head h2{font-size:42px;line-height:1.15}
+.three{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.three li{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--stroke);border-radius:10px;padding:30px 28px;display:flex;flex-direction:column;gap:12px}
+.three .n,.step .n{width:44px;height:44px;border-radius:22px;border:1.5px solid var(--brass);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--brassHi);flex:none}
+.three h3{font-size:23px}
+.three p{margin:0;color:var(--text2);font-size:16.5px}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.feat{display:flex;gap:18px;padding:28px;border:1px solid var(--stroke);border-radius:10px}
+.feat.wide{grid-column:1/-1;background:radial-gradient(500px 200px at 0% 0%,rgba(192,160,98,.08),transparent 70%)}
+.feat svg{color:var(--brass);flex:none;margin-top:3px}
+.feat h3{font-size:22px;margin-bottom:6px}
+.feat p{margin:0;color:var(--text2);font-size:16.5px}
+
+.shotwrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:44px;align-items:center}
+.shotwrap figure{margin:0}
+.shotwrap img{width:100%;height:auto;display:block;border:1px solid var(--stroke2);border-radius:8px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.shotwrap figcaption{font-size:14px;color:var(--muted);margin-top:12px}
+.ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.ticks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;color:var(--text2);font-size:16.5px}
+.ticks svg{color:var(--sage);margin-top:4px}
+
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:20px;align-items:start;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--stroke);border-radius:10px;padding:26px 28px}
+.step.has-shot{grid-template-columns:44px minmax(0,1fr) minmax(0,380px)}
+.step.has-shot .shot{align-self:center}
+.step .text{display:flex;flex-direction:column;gap:10px}
+.step h3{font-size:22px}
+.step p,.card li{margin:0;font-size:16.5px;color:var(--text2)}
+.step p.why{font-size:15px;color:var(--muted)}
+.shot{border-radius:8px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.shot .hl{outline:2px solid var(--brassHi);outline-offset:3px}
+.shot.win{background:#0067C0;color:#FFFFFF;font-family:'Segoe UI',system-ui,sans-serif}
+.shot.tray{background:#141B26;border:1px solid #3A465C;border-top:2px solid var(--brass);font-size:14px;gap:2px;padding:10px 0}
+.shot.tray div{padding:5px 18px}
+.shot.tray .head{color:var(--brass);font-style:italic;font-size:13px}
+.shot.tray .on::after{content:"  ◆";color:var(--brass)}
+.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--stroke);border-radius:10px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.card ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px}
+code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.88em;color:var(--ink);background:var(--bg2);border:1px solid var(--stroke);border-radius:3px;padding:1px 6px;overflow-wrap:anywhere}
+
+@media (max-width:980px){
+  .hero-in{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:64px;padding-bottom:64px}
+  .demo{max-width:560px;padding-left:0}
+  .promise-in{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step.has-shot{grid-template-columns:44px minmax(0,1fr)}
+  .step.has-shot .shot{grid-column:2}
+  .shotwrap{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .three,.feats,.cards2{grid-template-columns:minmax(0,1fr)}
+  .hero h1{font-size:44px}
+  .sec-head h2{font-size:32px}
+  .block{padding-top:72px}
+  .hero-in{padding:44px 20px 52px}
+  .notice{margin-right:0}
+  .dl .btn{width:100%;min-width:0}
+  .demo-patch{display:none}
+}
+@media (max-width:520px){
+  .promise-in{grid-template-columns:minmax(0,1fr);gap:12px}
+  .step,.step.has-shot{grid-template-columns:minmax(0,1fr);padding:22px}
+  .step.has-shot .shot{grid-column:auto}
+  .feat,.card{padding:22px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-head">
+  <div class="site-in">
+    <a class="brand" href="./"><img src="preflight-mark.svg" width="26" height="26" alt=""><span>Preflight</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="wide-only" href="#how">How it works</a>
+      <a class="wide-only" href="#install">Installing</a>
+      <a href="guide.html">Settings guide</a>
+      <a href="help.html">Get help</a>
+      <a class="nav-cta" href="#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="download">
+    <div class="hero-in">
+      <div class="hero-text">
+        <div class="eyebrow">Free start-up launcher for Windows</div>
+        <h1>Sign in. Your apps are ready.</h1>
+        <p class="lede">Preflight opens the apps you choose after you sign in or wake your PC from sleep. Anything already open is left alone, so nothing opens twice. Turn the PC on, get a coffee, and come back to everything running.</p>
+        <div class="dl">
+          <a class="btn primary" href="https://github.com/mcsyme11-byte/Preflight-Releases/releases/latest/download/Preflight.exe">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
+            <span>Download for Windows<span class="sub">Windows 11, 64-bit · free · about 72 MB</span></span>
+          </a>
+        </div>
+        <div class="ver">Version 0.4.0 · <a href="https://github.com/mcsyme11-byte/Preflight-Releases/releases/latest">What’s new</a> · <a href="#install">How to install</a></div>
+      </div>
+
+      <!-- What it looks like: the notice at sign-in, and what Preflight does with each app -->
+      <div class="demo" aria-hidden="true">
+        <img class="demo-patch" src="preflight-patch.svg" width="104" height="104" alt="">
+        <div class="check">
+          <div class="eyebrow">Your apps · example</div>
+          <ul>
+            <li><span class="tick open"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="app">Voice chat</span><span class="st">already open</span></li>
+            <li><span class="tick"></span><span class="app">Pilot client</span><span class="st go">opening</span></li>
+            <li><span class="tick"></span><span class="app">Flight tracker</span><span class="st go">opening</span></li>
+            <li><span class="tick open"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="app">Streaming studio</span><span class="st">already open</span></li>
+            <li><span class="tick"></span><span class="app">Radar web app</span><span class="st go">opening</span></li>
+          </ul>
+        </div>
+        <div class="notice">
+          <div class="eyebrow">Preflight</div>
+          <b>Launching 3 apps in 5 s</b>
+          <small>Hold Shift to skip</small>
+          <div class="row"><span>Skip</span><span>Pause Preflight</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promise strip -->
+  <section class="promise" aria-label="At a glance">
+    <div class="site-in promise-in">
+      <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v8H4v-8"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>Free, no account</div>
+      <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.8a15 15 0 0 1 4.2-2.6"/><path d="M10.7 5.1A15 15 0 0 1 22 8.8"/><path d="M5 12.6a10 10 0 0 1 5.2-2.7"/><path d="M12 20h.01"/></svg>No internet connections</div>
+      <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Never as administrator</div>
+      <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/></svg>Nothing opens twice</div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="block" id="how">
+    <div class="site-in">
+      <div class="sec-head"><div class="eyebrow">How it works</div><h2>Your checklist, done for you.</h2></div>
+      <ol class="three">
+        <li><span class="n">1</span><h3>Sign in</h3><p>After a restart or a shut-down, or at the unlock that follows waking from sleep. A plain lock and unlock opens nothing, unless you want it to.</p></li>
+        <li><span class="n">2</span><h3>A five-second notice</h3><p>“Launching 3 apps in 5 s”, with Skip and Pause. Holding Shift skips too. Choose the seconds, or no notice at all.</p></li>
+        <li><span class="n">3</span><h3>Only what’s missing opens</h3><p>Each app is looked for first. The ones that aren’t open start one right after another, minimized, and each is checked to have started.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="block tight">
+    <div class="site-in">
+      <div class="feats">
+        <div class="feat"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <div><h3>It knows what’s really open</h3><p>Apps that start through an updater, Microsoft Store apps and Chrome web apps are all recognized, so a running app isn’t opened again because its program file has a different name.</p></div></div>
+        <div class="feat"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg>
+          <div><h3>Careful with what it starts</h3><p>Every program is checked before it opens: it exists, it isn’t in Downloads or a temporary folder, and it’s still signed by the same publisher. If not, it waits for you.</p></div></div>
+        <div class="feat"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg>
+          <div><h3>See it before it happens</h3><p><b>Run now</b> shows every app, whether it would open, and why, before anything opens. The log lists every sign-in, check and launch.</p></div></div>
+        <div class="feat"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+          <div><h3>Light and quiet</h3><p>It waits in the tray. No internet connections, no tracking and no automatic updates, and its log never grows past about 1 MB.</p></div></div>
+        <div class="feat wide"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          <div><h3>Always a way out</h3><p>Skip on the notice, hold Shift as you sign in, or pause Preflight from the tray. It never closes, restarts or changes another program, and a damaged settings file means nothing opens at all.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The settings window -->
+  <section class="block">
+    <div class="site-in shotwrap">
+      <figure>
+        <img src="settings-window.png" width="776" height="679" alt="Preflight's settings window: a list of apps in launch order, each with its options and whether it is running">
+        <figcaption>The settings window, shown with programs that come with Windows.</figcaption>
+      </figure>
+      <div>
+        <div class="sec-head" style="margin-bottom:24px"><div class="eyebrow">Settings</div><h2>Your list, your order.</h2></div>
+        <ul class="ticks">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Add apps from the Start menu, from a program file, or from your Microsoft Store apps.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Drag them into the order they should open.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>For each one: at sign-in, on wake, start minimized, and an optional wait.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Every change is saved as you make it. <a href="guide.html">Every setting, explained</a>.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Installing -->
+  <section class="block" id="install">
+    <div class="site-in">
+      <div class="sec-head"><div class="eyebrow">Installing</div><h2>Ready in four steps.</h2>
+        <p class="lede">The four steps happen once. After that there’s nothing to do: sign in, and your apps open. No administrator rights are needed.</p></div>
+      <ol class="steps">
+        <li class="step"><span class="n">1</span><div class="text"><h3>Download Preflight</h3>
+          <p>Select <a href="https://github.com/mcsyme11-byte/Preflight-Releases/releases/latest/download/Preflight.exe">Download for Windows</a>, then move <b>Preflight.exe</b> from Downloads to a folder that stays, for example a <b>Preflight</b> folder in Documents.</p>
+          <p class="why">Start at sign-in can’t be switched on for a copy in Downloads or a temporary folder.</p></div></li>
+        <li class="step has-shot"><span class="n">2</span><div class="text"><h3>Allow it to open</h3>
+          <p>Open it. Windows may say it protected your PC. Select <b>More info</b>, then <b>Run anyway</b>.</p>
+          <p class="why">This appears because Preflight is new and not yet code-signed. It doesn’t mean anything is wrong.</p></div>
+          <div aria-hidden="true" class="shot win">
+            <div style="font-size:22px;font-weight:300">Windows protected your PC</div>
+            <div style="font-size:12.5px;line-height:1.5">Microsoft Defender SmartScreen prevented an unrecognized app from starting.</div>
+            <div class="hl" style="font-size:12.5px;text-decoration:underline;align-self:flex-start">More info</div>
+            <div style="display:flex;justify-content:flex-end;gap:10px">
+              <span class="hl" style="background:#FFFFFF;color:#000000;font-size:12.5px;padding:6px 16px">Run anyway</span>
+              <span style="background:#FFFFFF;color:#000000;font-size:12.5px;padding:6px 16px">Don’t run</span>
+            </div>
+          </div></li>
+        <li class="step"><span class="n">3</span><div class="text"><h3>Add your apps</h3>
+          <p>Preflight’s patch appears in the tray, by the clock. Click it, choose <b>Settings…</b>, and add the apps you want ready.</p></div></li>
+        <li class="step has-shot"><span class="n">4</span><div class="text"><h3>Switch on Start at sign-in</h3>
+          <p>In the same tray menu, tick <b>Start at sign-in</b>, so Preflight starts after every restart and shut-down.</p></div>
+          <div aria-hidden="true" class="shot tray">
+            <div class="head">Ready · 6 apps</div>
+            <div>Run now…</div>
+            <div>Pause Preflight</div>
+            <div class="hl on">Start at sign-in</div>
+            <div>Settings…</div>
+            <div>Show the log</div>
+          </div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Requirements and more -->
+  <section class="block tight">
+    <div class="site-in cards2">
+      <div class="card">
+        <div class="eyebrow">System requirements</div>
+        <ul>
+          <li><b>Windows 11</b>, 64-bit. Windows 10, 64-bit, is expected to work but hasn’t been tested yet.</li>
+          <li>About <b>72 MB</b> of disk space for the one file. Nothing else to install: .NET is built in.</li>
+          <li>No administrator rights.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="eyebrow">More</div>
+        <ul>
+          <li><a href="guide.html">Settings guide</a>: every setting, and what each state in the list means.</li>
+          <li><a href="help.html">Get help</a>: answers to common questions, and a short problem report.</li>
+          <li><b>Removing it:</b> untick <b>Start at sign-in</b>, choose <b>Quit Preflight</b>, then delete <b>Preflight.exe</b> and the folder <code>%LOCALAPPDATA%\Preflight</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="site-in">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="./"><img src="preflight-mark.svg" width="26" height="26" alt=""><span>Preflight</span></a>
+        <span>Opens your chosen apps after sign-in or wake, and skips any already open.</span>
+      </div>
+      <nav class="foot-col" aria-label="Preflight">
+        <div class="eyebrow">Preflight</div>
+        <a href="./#download">Download</a>
+        <a href="./#install">Installing</a>
+        <a href="https://github.com/mcsyme11-byte/Preflight-Releases/releases">All versions</a>
+      </nav>
+      <nav class="foot-col" aria-label="Help">
+        <div class="eyebrow">Help</div>
+        <a href="guide.html">Settings guide</a>
+        <a href="help.html">Get help</a>
+        <a href="help.html#report">Report a problem</a>
+      </nav>
+      <nav class="foot-col" aria-label="Legal">
+        <div class="eyebrow">Legal</div>
+        <a href="terms.html">Terms of Use</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="legal.html">All legal</a>
+      </nav>
+    </div>
+    <div class="foot-credit">
+      <span>Preflight · © 2026 Malcolm Syme · <a href="mailto:mcsyme11@gmail.com">mcsyme11@gmail.com</a></span>
+      <span>Preflight and the Preflight patch are trademarks of Malcolm Syme.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

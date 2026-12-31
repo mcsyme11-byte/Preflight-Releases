@@ -9,7 +9,7 @@ A free Windows launcher that opens the apps you choose after you sign in or wake
 
 ## Status
 
-**The first public release is in preparation.** Downloads will appear on the [Releases](../../releases) page, and the website will be published from this repository.
+**Version 0.4.0**, the first public release. Download `Preflight.exe` from the [Releases](../../releases/latest) page. The website is [mcsyme11-byte.github.io/Preflight-Releases](https://mcsyme11-byte.github.io/Preflight-Releases/), with the [Settings guide](https://mcsyme11-byte.github.io/Preflight-Releases/guide.html) and [Get help](https://mcsyme11-byte.github.io/Preflight-Releases/help.html). Its files are in `docs/`.
 
 ## What it does
 
@@ -38,7 +38,7 @@ Questions and problem reports: [mcsyme11@gmail.com](mailto:mcsyme11@gmail.com).
 
 ## Licence
 
-Preflight is free to use. It may not be sold or repackaged. It is provided as is, without warranty. The full Terms of Use and Privacy Policy will be published with the website. The source code is not published. Components built into Preflight are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+Preflight is free to use. It may not be sold or repackaged. It is provided as is, without warranty. The full [Terms of Use](https://mcsyme11-byte.github.io/Preflight-Releases/terms.html) and [Privacy Policy](https://mcsyme11-byte.github.io/Preflight-Releases/privacy.html) are on the website. The source code is not published. Components built into Preflight are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## Credit
 
