@@ -9,7 +9,7 @@ A free Windows launcher that opens the apps you choose after you sign in or wake
 
 ## Status
 
-**Version 0.5.0**: the settings window in a new look. Download [Preflight.exe](https://mcsyme11-byte.github.io/Preflight-Releases/Preflight.exe) from the website; each version has a page under [Releases](../../releases). The website is [mcsyme11-byte.github.io/Preflight-Releases](https://mcsyme11-byte.github.io/Preflight-Releases/), with the [Settings guide](https://mcsyme11-byte.github.io/Preflight-Releases/guide.html) and [Get help](https://mcsyme11-byte.github.io/Preflight-Releases/help.html). Its files are in `docs/`.
+**Version 0.6.0**: an installer, and updates with one click. Download [Preflight-Setup.exe](https://mcsyme11-byte.github.io/Preflight-Releases/Preflight-Setup.exe) from the website; each version has a page under [Releases](../../releases). The website is [mcsyme11-byte.github.io/Preflight-Releases](https://mcsyme11-byte.github.io/Preflight-Releases/), with the [Settings guide](https://mcsyme11-byte.github.io/Preflight-Releases/guide.html) and [Get help](https://mcsyme11-byte.github.io/Preflight-Releases/help.html). Its files are in `docs/`; the update files installed copies read are in `docs/updates/`.
 
 ## What it does
 
@@ -24,9 +24,9 @@ A free Windows launcher that opens the apps you choose after you sign in or wake
 |---|---|
 | Never as administrator | Preflight runs as you and never asks for elevation. A program that needs administrator rights is not started by it. |
 | Never closes anything | It never closes, restarts or changes another program, or touches other apps' files or settings. |
-| No internet connections | No account, no tracking, no automatic updates. |
+| No tracking | No account, no tracking. Its only connection: a once-a-day look for a new version on its own website, installed when you press Update now (never while the simulator runs). |
 | Only real, local programs | Each app is checked before every launch. If its publisher changes, it waits for you to confirm. |
-| Easy to remove | One per-user start-up entry, which it removes itself. Nothing system-wide. |
+| Easy to remove | Installed for your account only. Uninstall it in Windows Settings › Apps: that removes its start-up entry too. Nothing system-wide. |
 
 ## Requirements
 

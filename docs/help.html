@@ -105,7 +105,7 @@ button.btn{font:inherit;font-size:15px;letter-spacing:.12em;text-transform:upper
   <details>
     <summary>Double-clicking Preflight doesn’t seem to do anything</summary>
     <div class="a">
-      <p>Preflight is already running: it has no window of its own, only its patch by the clock, which may be under the arrow that shows hidden icons. Since version 0.5.0, opening Preflight.exe again brings up its settings window instead.</p>
+      <p>Preflight is already running: it has no window of its own, only its patch by the clock, which may be under the arrow that shows hidden icons. Since version 0.5.0, opening Preflight again brings up its settings window instead.</p>
     </div>
   </details>
 
@@ -141,9 +141,17 @@ button.btn{font:inherit;font-size:15px;letter-spacing:.12em;text-transform:upper
   </details>
 
   <details>
+    <summary>How do I update Preflight?</summary>
+    <div class="a">
+      <p>Preflight looks for a new version once a day and downloads it by itself. When one is ready, it says so: choose <strong>Update to … now</strong> in the tray menu, or <strong>Update now</strong> in Settings. Preflight closes, updates and starts again in a few seconds, with your apps and settings kept. It never updates while the simulator runs.</p>
+      <p>Updates need Preflight installed with <strong>Preflight-Setup.exe</strong> (version 0.6.0 or later). A Preflight.exe from before 0.6.0 that you kept in a folder can't update itself: quit it, then install with Preflight-Setup.exe from the website. Your apps and Start at sign-in move over.</p>
+    </div>
+  </details>
+
+  <details>
     <summary>Windows says it protected my PC</summary>
     <div class="a">
-      <p>Select <strong>More info</strong>, then <strong>Run anyway</strong>. This appears because Preflight is new and not yet code-signed, not because anything is wrong. It appears once.</p>
+      <p>Select <strong>More info</strong>, then <strong>Run anyway</strong>. This appears because Preflight is new and not yet code-signed, not because anything is wrong. It appears when you open <strong>Preflight-Setup.exe</strong>; updates install without it.</p>
     </div>
   </details>
 
@@ -158,10 +166,10 @@ button.btn{font:inherit;font-size:15px;letter-spacing:.12em;text-transform:upper
     <summary>How do I remove Preflight completely?</summary>
     <div class="a">
       <ol>
-        <li>Untick <strong>Start at sign-in</strong> in the tray menu, then choose <strong>Quit Preflight</strong>.</li>
-        <li>Delete <strong>Preflight.exe</strong>, and the folder <kbd>%LOCALAPPDATA%\Preflight</kbd>.</li>
+        <li>Open Windows <strong>Settings › Apps › Installed apps</strong>, find <strong>Preflight</strong> and choose <strong>Uninstall</strong>. That removes the program, its Start menu entry and its start-up entry.</li>
+        <li>Your settings and log stay in <kbd>%LOCALAPPDATA%\Preflight</kbd>, so a reinstall keeps your apps. Delete that folder to remove them too.</li>
       </ol>
-      <p>Nothing else is left on the PC.</p>
+      <p>A copy from before 0.6.0 that you kept in a folder yourself: untick <strong>Start at sign-in</strong>, quit it, and delete its <strong>Preflight.exe</strong>.</p>
     </div>
   </details>
 

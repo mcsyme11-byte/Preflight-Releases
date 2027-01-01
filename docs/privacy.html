@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy · Preflight</title>
-<meta name="description" content="Preflight keeps its settings and log on your computer and makes no internet connections.">
+<meta name="description" content="Preflight keeps its settings and log on your computer. Its only connection is a once-a-day look for updates on its own website.">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="preflight-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -43,12 +43,13 @@ code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.88em;color:var(--
     <p class="meta">Effective December 31, 2026</p>
   </div>
 
-  <div class="summary"><p>Preflight makes no internet connections. It has no account, no analytics and no advertising, and it sends nothing to the developer or to anyone else.</p></div>
+  <div class="summary"><p>Preflight has no account, no analytics and no advertising, and it sends nothing about you, your apps or your settings to the developer or to anyone else. Its only connection is a once-a-day look for a new version on its own website.</p></div>
 
   <p>This policy explains what Preflight, the Windows start-up launcher developed by Malcolm Syme ("the developer"), stores on your computer. It also covers this website.</p>
 
   <h2>1. What Preflight stores on your computer</h2>
   <ul>
+    <li><b>The program</b>, in <code>%LOCALAPPDATA%\PreflightApp</code>, with an entry in the Start menu and in Windows Settings › Apps, put there by Preflight-Setup.exe for your Windows account only. Downloaded updates are kept there until they are installed.</li>
     <li><b>Settings</b>, in <code>%LOCALAPPDATA%\Preflight</code>: the apps you added (their names, program files or Store app IDs, any arguments from their shortcuts, and who signed each program), their order and options, and Preflight's own switches. A backup copy is kept beside it.</li>
     <li><b>A log</b>, in the same folder: the date and time of each sign-in, wake and unlock Preflight noticed, what it decided and why, and each program it opened. It is limited in size: at 256 KB it starts a new file, and only the three files before it are kept, so the log never takes more than about 1 MB.</li>
     <li><b>Start at sign-in</b>, if you switch it on: one value named "Preflight" in the current user's Run key in the Windows registry, holding the location of Preflight.exe. Switching it off removes the value.</li>
@@ -57,11 +58,11 @@ code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.88em;color:var(--
   <p>To see what Preflight looks at when it decides whether an app is already open, it reads the list of running programs, their file locations and the app IDs of open windows. This is read on your computer, used at that moment and not stored, apart from the lines written to the log.</p>
 
   <h2>2. Network connections</h2>
-  <p>None. Preflight does not connect to the internet, does not check for updates and does not report errors anywhere.</p>
+  <p>One, for updates. Once a day, an installed Preflight reads the list of versions on its own website (<code>mcsyme11-byte.github.io/Preflight-Releases</code>, hosted by GitHub Pages) and, when there is a newer version, downloads it from there. Like any visit to a website, this shows your IP address to GitHub, which may log it (see section 4). Nothing about you, your apps or your settings is sent. A new version is installed only when you press Update now. A Preflight.exe that wasn't installed with Preflight-Setup.exe makes no connection at all. Preflight reports no errors anywhere.</p>
   <p>The settings window is drawn by Microsoft Edge WebView2, which comes with Windows. Preflight's page in it loads nothing from the internet: any request it could make is refused, and WebView2's own background connections are switched off while the window is open. Windows keeps WebView2 itself up to date, as it does for every app that uses it.</p>
 
   <h2>3. Removing your information</h2>
-  <p>Switch off Start at sign-in, quit Preflight, then delete Preflight.exe and the folder <code>%LOCALAPPDATA%\Preflight</code>. Nothing else is left on the computer.</p>
+  <p>Uninstall Preflight in Windows Settings › Apps › Installed apps: that removes the program, its Start menu entry and its start-up entry. Then delete the folder <code>%LOCALAPPDATA%\Preflight</code> to remove the settings and the log. Nothing else is left on the computer.</p>
 
   <h2>4. This website</h2>
   <p>This website is hosted by GitHub Pages and the downloads by GitHub. It uses no cookies, analytics or tracking scripts. GitHub may log visitors' IP addresses for security purposes, as described in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</p>
